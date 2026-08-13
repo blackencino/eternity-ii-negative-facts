@@ -1,0 +1,23 @@
+# Compiled objects / binaries
+*.o
+*.a
+*.so
+*.dylib
+__pycache__/
+*.py[cod]
+
+# macOS cruft
+.DS_Store
+
+# Locally built paper artifact
+field/note/e2-negative-fact-1.pdf
+field/note/*.aux
+field/note/*.fdb_latexmk
+field/note/*.fls
+field/note/*.log
+field/note/*.out
+
+# Locally generated SAT inputs and decompressed proof traces
+field/certificates/generated/
+*.cnf
+*.drat

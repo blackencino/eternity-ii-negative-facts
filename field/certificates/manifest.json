@@ -1,0 +1,456 @@
+{
+  "checker": {
+    "name": "DRAT-trim",
+    "source_commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985"
+  },
+  "facts": [
+    {
+      "candidate_id": 245,
+      "fact": 1,
+      "formulas": {
+        "direct-support": {
+          "clauses": 1486117,
+          "cnf_sha256": "9608f2d96be0630938fc2dc9691f6abe9162f0e7eb228831d6c7f20ce89c983d",
+          "variables": 446731
+        },
+        "edge-color": {
+          "clauses": 1516357,
+          "cnf_sha256": "3db86ea931fe94d48e54b118bf07852747641f1513889b95b0ff3053dbbc5666",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 1,
+        "piece_1based": 122,
+        "x": 1,
+        "y_from_top": 14
+      },
+      "proofs": {
+        "direct-support": {
+          "bytes": 40099132,
+          "path": "field/certificates/candidate245-strict-five/direct-support.drat.gz",
+          "sha256": "8fc5cf540c96f0b206c473b2f885f425c6eeb248e80b2b71b7eda10b71d6ea62"
+        },
+        "edge-color": {
+          "bytes": 1212211,
+          "path": "field/certificates/candidate245-strict-five/edge-color.drat.gz",
+          "sha256": "1c3fd22606965a818394464dc8683ef0cb11191876a3d89b4703fee77ecc417f"
+        }
+      }
+    },
+    {
+      "candidate_id": 1877,
+      "fact": 2,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "ec42a5b17a0e31e1c3c149d9ad23fc652bfd9adf71ab43bf7800018810ed7534",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 1,
+        "piece_1based": 149,
+        "x": 3,
+        "y_from_top": 14
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 353730,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-001877/proof.drat.gz",
+          "sha256": "1f0a1675383c84d5963b84b450b56802855b4991a64d349e5dd4604986f202e5"
+        }
+      }
+    },
+    {
+      "candidate_id": 2120,
+      "fact": 3,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "2c92f7aa0597f8868a47823d0d16491226afefd8068ddb2e9e5417bc71c6427d",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 0,
+        "piece_1based": 212,
+        "x": 3,
+        "y_from_top": 14
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 354337,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-002120/proof.drat.gz",
+          "sha256": "bd619e75f881c90fcfdc8753ecfed97382248171b952e83d955a9cd3e4e8f11c"
+        }
+      }
+    },
+    {
+      "candidate_id": 10186,
+      "fact": 4,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "83bc2a99db949b9b386d83ed45f09232a4e4ecc162b936a7ab7913a89d85cfc6",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 2,
+        "piece_1based": 124,
+        "x": 14,
+        "y_from_top": 14
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 279353,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-010186/proof.drat.gz",
+          "sha256": "59316d5d085e64514e119a3ae831e048e40ebddb4e2fd34ed6d15716811908fa"
+        }
+      }
+    },
+    {
+      "candidate_id": 30146,
+      "fact": 5,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "e89e1868c113987a1ecaec2ff72e33edb75bbf5ba1aace2640a96c4e7bfe5661",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 2,
+        "piece_1based": 149,
+        "x": 14,
+        "y_from_top": 12
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 328447,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-030146/proof.drat.gz",
+          "sha256": "5b9647d4fd55c016936ca48ea3adc9d8b3c9b2fc799f385db54df4bd9a42134c"
+        }
+      }
+    },
+    {
+      "candidate_id": 30389,
+      "fact": 6,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "bb00eceb551870c1fb6688fd169aaf70d293ed585e57e6ee4b9d2614b44dbb1e",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 1,
+        "piece_1based": 212,
+        "x": 14,
+        "y_from_top": 12
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 323129,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-030389/proof.drat.gz",
+          "sha256": "3f1999e0cd91954ea63b160ee473c65212362c6c47fbd1f1db74988f57e4ae2c"
+        }
+      }
+    },
+    {
+      "candidate_id": 125551,
+      "fact": 7,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "0850f510bd55f4191690fc36df1ffa91556bfb44940e7edbbbbe6318de154f5a",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 3,
+        "piece_1based": 124,
+        "x": 14,
+        "y_from_top": 3
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 3291545,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-125551/proof.drat.gz",
+          "sha256": "5af290c28616e768bba975648a37cf0740ca16b5a776f939f975f3ddba63db84"
+        }
+      }
+    },
+    {
+      "candidate_id": 137037,
+      "fact": 8,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "93760fd82ef03d27dad12f625d6b0d4a5af26d0ac15264503a057d8815f6247f",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 1,
+        "piece_1based": 131,
+        "x": 3,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 307319,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-137037/proof.drat.gz",
+          "sha256": "8a03a412ee45b406075c2e70ab369b1b41324043eadac3788550055c7eba47f5"
+        }
+      }
+    },
+    {
+      "candidate_id": 137153,
+      "fact": 9,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "67213acf7d39575ff30329b6966cfd0334b7b3316f63588a550aaa39bd1855bc",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 1,
+        "piece_1based": 161,
+        "x": 3,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 308271,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-137153/proof.drat.gz",
+          "sha256": "e4c976b9f574cc040c9f09b2a2d4137fb7e79dc769b16c3daa61bdade06ed096"
+        }
+      }
+    },
+    {
+      "candidate_id": 137219,
+      "fact": 10,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "42fba6a4afee81500a978d4e7ba142bbbd20230a0758d86916923498a37f8d7a",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 3,
+        "piece_1based": 177,
+        "x": 3,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 307344,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-137219/proof.drat.gz",
+          "sha256": "4bdb04c1a4fb64c7bef054a78434668283721a8f6ba6c53cbe4ba24a9d336535"
+        }
+      }
+    },
+    {
+      "candidate_id": 137273,
+      "fact": 11,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "fa810f33ddfa7142175fe6e913c8c9d946c6b00130e6d3d4ade56687930e9007",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 1,
+        "piece_1based": 192,
+        "x": 3,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 339498,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-137273/proof.drat.gz",
+          "sha256": "a5d8e4af685fa75fd9be38acc3371a5d9cb3ede34486ccced9a570eea36ef880"
+        }
+      }
+    },
+    {
+      "candidate_id": 137476,
+      "fact": 12,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "a6418ddd1d009a3e11a83fb8897418d967db66e78b7356be9e0212d40b85f89a",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 0,
+        "piece_1based": 244,
+        "x": 3,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 3318717,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-137476/proof.drat.gz",
+          "sha256": "24a800e9712e8a29edc235676debf1c1ffabca3066e1f4c073fa4db4f18f05ff"
+        }
+      }
+    },
+    {
+      "candidate_id": 137499,
+      "fact": 13,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "c946c8dd83c6ec9d3dd39fce4176495e936e406f8ae25c199cbc04b0448bc099",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 3,
+        "piece_1based": 250,
+        "x": 3,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 3102932,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-137499/proof.drat.gz",
+          "sha256": "f1069e0a6c9f679a03d89919735e09811840cce6c72a6bd500217383ac04bb76"
+        }
+      }
+    },
+    {
+      "candidate_id": 143836,
+      "fact": 14,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "a9a5a35bc76b0efbfbb802455a30c0760bf9986184b3dc8d36a37b8d96780428",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 0,
+        "piece_1based": 112,
+        "x": 12,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 3293973,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-143836/proof.drat.gz",
+          "sha256": "a287b27ee20d9ab0955504b6f5373da53f293e3559c33574fe7e4df7e69a4559"
+        }
+      }
+    },
+    {
+      "candidate_id": 144175,
+      "fact": 15,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "fe61e9fe5591a82768f2f5529e698fc3dd6e510890438c8e611f74c89b5985ce",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 3,
+        "piece_1based": 198,
+        "x": 12,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 3459579,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-144175/proof.drat.gz",
+          "sha256": "90db3039ba7d0fb91b0cc87e416f79320a59d0876fd785dfe7fc9ab378861b19"
+        }
+      }
+    },
+    {
+      "candidate_id": 144321,
+      "fact": 16,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "e24edd22b4776e312a76b10ff75f2f392e61010da86101095c805d76bd4f5bc1",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 1,
+        "piece_1based": 236,
+        "x": 12,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 3294201,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-144321/proof.drat.gz",
+          "sha256": "d0b33de5699f2100571227040d27acb27a778db8f453165232bf2a4558c94100"
+        }
+      }
+    },
+    {
+      "candidate_id": 145441,
+      "fact": 17,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "c6a78fea3731dbb474277e72bc47a4328f32c8cd2dd8c5f3a96f3403fb2a9cb1",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 1,
+        "piece_1based": 131,
+        "x": 14,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 355287,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-145441/proof.drat.gz",
+          "sha256": "ec2f8c8030c7f7c90606d3884b3fcc0323ec14ddd38fcf1cc0962f8bb1fd1ef0"
+        }
+      }
+    },
+    {
+      "candidate_id": 145557,
+      "fact": 18,
+      "formulas": {
+        "edge-color": {
+          "clauses": 1516358,
+          "cnf_sha256": "25fe4b1533786384be19658baec07623da39cd84cac784277f4a2725a4cc1852",
+          "variables": 467371
+        }
+      },
+      "placement": {
+        "orientation": 1,
+        "piece_1based": 161,
+        "x": 14,
+        "y_from_top": 1
+      },
+      "proofs": {
+        "edge-color": {
+          "bytes": 326676,
+          "path": "field/certificates/cdcl-pass1-20260731/candidate-145557/proof.drat.gz",
+          "sha256": "906ebc41ddd523b62467da0fc052d27379426cd2ddab33306c6c4dddf7b8afc3"
+        }
+      }
+    }
+  ],
+  "producer": {
+    "name": "CaDiCaL 3.0.1",
+    "source_commit": "c60730422e758ef1cebe7aeddf2dda31c996bf04"
+  },
+  "schema": "e2-public-certificates-v1",
+  "tiles_sha256": "e10d1a70305d78e06f873804e0f74e42d2bae37de7bd0b5f0cad6c210410ce0d"
+}

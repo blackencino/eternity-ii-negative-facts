@@ -1,0 +1,575 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tikz}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+
+\title{Eighteen Certified Impossible Placements in Eternity II\\
+with the Five Official Clues Fixed}
+\author{Christopher Horvath\thanks{\texttt{blackencino@gmail.com}}}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study Eternity II with the five official clue placements fixed, a setting
+we call the \emph{strict-five clue regime}. We certify eighteen specific
+placements that cannot occur in any completion in this regime. The first has a
+short proof by exhaustion of three nearby cells and is also certified with two
+SAT encodings. Each of the other seventeen has a DRAT certificate checked
+against a pinned CNF, together with controls requiring the checker to reject an
+empty proof and a proof for a different candidate. All eighteen survived arc
+consistency, R\'egin matching, and singleton arc consistency before search.
+
+We do not establish that the strict-five instance has a completion. If it has
+none, all eighteen exclusions are logically true but vacuous. We also do not
+claim that these are its only impossible placements. Later bounded searches
+produced no additional certified placements. We report those null results to
+mark a starting point for another search.
+\end{abstract}
+
+\section{Claim and scope}
+
+Eternity II has 256 distinct square pieces and a $16\times16$ board. A valid
+board uses every piece once, places frame edges on the outside boundary, and
+matches all 480 internal edge pairs.
+
+This note fixes the five official clues, the tile table, and the rotation
+convention in Section~\ref{sec:model}. We call this the strict-five clue
+regime. The claim is that none of the eighteen placements in
+Table~\ref{tab:facts} occurs in a completed board in this regime.
+
+Puzzle solvers commonly begin with a set of possible piece, cell, and rotation
+assignments and remove assignments that violate progressively stronger
+consistency tests. A placement that survives those tests is not known to be
+possible. The eighteen placements here survived the preliminary tests but
+were later proved impossible. Such exclusions can be added directly to a
+subsequent search.
+
+The claim is intentionally narrow. The list need not be complete, and this
+note does not prove that a strict-five completion exists. If the base instance
+is unsatisfiable, every placement exclusion is logically true but vacuous.
+Subject to that qualification, the result is that a completion can contain
+none of the eighteen placements in the table.
+
+\section{Instance and conventions}
+\label{sec:model}
+
+The complete 256-piece tile table accompanies the certificate archive. It
+records the patterns in top, right, bottom, left order, with pattern 0 reserved
+for the frame. Cells are $(x,y)$,
+where $x=0,\ldots,15$ runs left to right and $y=0,\ldots,15$ runs top to
+bottom. Thus $(1,14)$ is B15. Rotation $r$ is defined by
+\[
+  \operatorname{edge}_r(d)=\operatorname{tile}[(d+r)\bmod 4],
+  \qquad
+  d\in\{0=\mathrm{top},1=\mathrm{right},2=\mathrm{bottom},3=\mathrm{left}\}.
+\]
+
+The five fixed placements are
+\[
+\begin{array}{c@{\quad}c@{\quad}c}
+181:(2,13),r=1 & 255:(13,2),r=1 & 249:(13,13),r=0 \\
+208:(2,2),r=1  & 139:(7,8),r=2. &
+\end{array}
+\]
+We call this the \emph{strict-five} regime. Let $B$ denote the puzzle
+constraints in this regime. Let $q(p,x,y,r)$ mean that piece $p$ is placed at
+$(x,y)$ with rotation $r$.
+
+\begin{definition}
+A negative placement fact is an entailment of the form
+\[
+  B \models \neg q(p,x,y,r).
+\]
+\end{definition}
+
+\subsection{The candidate panel}
+
+There are $256\times4\times256=262{,}144$ raw placement triples. Frame
+arithmetic and the five clues leave 149{,}081 placement variables:
+16 corner placements, 3{,}136 non-corner border placements, 145{,}924
+non-clue interior placements, and the five fixed clues. The main search panel
+was the 145{,}924 non-clue interior placements.
+
+Before search, the panel was filtered by arc consistency, R\'egin matching,
+and singleton arc consistency \cite{benoist,regin}. These tests removed
+18{,}696 placements and left 127{,}228. A surviving placement is not thereby
+possible. It has only escaped those particular tests. All eighteen placements
+in Table~\ref{tab:facts} were among the survivors.
+
+Arc consistency requires each exposed pattern of a placement to have a
+matching neighbor. R\'egin filtering applies a perfect-matching test to the
+one-use-per-piece constraint. Singleton arc consistency temporarily fixes one
+placement and repeats propagation. The border was kept outside the main
+candidate panel, but base arc consistency was applied there. It removed 187
+of the 3{,}136 non-corner border placements, leaving 2{,}949 of them and all
+16 corner placements. Thus 2{,}965 border placements remained for the later
+experiments in Section~\ref{sec:search}.
+
+After Fact~1 was removed, 127{,}227 placements entered the first solver sweep. The
+seventeen later certificates reduced the interior panel to 127{,}210. Border
+placements were not part of that sweep.
+
+\section{The eighteen placements}
+
+\begin{theorem}
+\label{thm:main}
+No strict-five completion contains any placement in
+Table~\ref{tab:facts}.
+\end{theorem}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{r@{\quad}r@{\quad}r@{\quad}c@{\quad}c@{\quad}r}
+\toprule
+fact & candidate & piece & cell $(x,y)$ & square & $r$ \\
+\midrule
+ 1 & 000245 & 122 & $(1,14)$  & B15 & 1 \\
+ 2 & 001877 & 149 & $(3,14)$  & D15 & 1 \\
+ 3 & 002120 & 212 & $(3,14)$  & D15 & 0 \\
+ 4 & 010186 & 124 & $(14,14)$ & O15 & 2 \\
+ 5 & 030146 & 149 & $(14,12)$ & O13 & 2 \\
+ 6 & 030389 & 212 & $(14,12)$ & O13 & 1 \\
+ 7 & 125551 & 124 & $(14,3)$  & O4  & 3 \\
+ 8 & 137037 & 131 & $(3,1)$   & D2  & 1 \\
+ 9 & 137153 & 161 & $(3,1)$   & D2  & 1 \\
+10 & 137219 & 177 & $(3,1)$   & D2  & 3 \\
+11 & 137273 & 192 & $(3,1)$   & D2  & 1 \\
+12 & 137476 & 244 & $(3,1)$   & D2  & 0 \\
+13 & 137499 & 250 & $(3,1)$   & D2  & 3 \\
+14 & 143836 & 112 & $(12,1)$  & M2  & 0 \\
+15 & 144175 & 198 & $(12,1)$  & M2  & 3 \\
+16 & 144321 & 236 & $(12,1)$  & M2  & 1 \\
+17 & 145441 & 131 & $(14,1)$  & O2  & 1 \\
+18 & 145557 & 161 & $(14,1)$  & O2  & 1 \\
+\bottomrule
+\end{tabular}
+\caption{The certified exclusions. The candidate number is the stable index
+used by the archived placement table and certificate directory. Fact~1 has a
+hand proof and two machine encodings. Facts~2--18 have separate DRAT proofs
+conditioned on the already certified exclusion of Fact~1.}
+\label{tab:facts}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.48cm,y=-0.48cm]
+  \tikzset{factlabel/.style={font=\fontsize{5}{5}\selectfont\sffamily}}
+
+  % The five official clues.
+  \foreach \x/\y in {2/13,13/2,13/13,2/2,7/8}
+    \fill[black] (\x,\y) rectangle ++(1,1);
+
+  % The eight cells occupied by the eighteen negative facts.
+  \foreach \x/\y in {1/14,3/14,14/14,14/12,14/3,3/1,12/1,14/1}
+    \fill[black!35] (\x,\y) rectangle ++(1,1);
+
+  \draw[step=1,black!55,line width=0.2pt] (0,0) grid (16,16);
+  \draw[black,line width=0.7pt] (0,0) rectangle (16,16);
+
+  \node[factlabel] at (1.5,14.5) {1};
+  \node[factlabel] at (3.5,14.5) {2,3};
+  \node[factlabel] at (14.5,14.5) {4};
+  \node[factlabel] at (14.5,12.5) {5,6};
+  \node[factlabel] at (14.5,3.5) {7};
+  \node[factlabel] at (3.5,1.5) {8--13};
+  \node[factlabel] at (12.5,1.5) {14--16};
+  \node[factlabel] at (14.5,1.5) {17--18};
+
+  \foreach \x/\letter in {0/A,1/B,2/C,3/D,4/E,5/F,6/G,7/H,
+                            8/I,9/J,10/K,11/L,12/M,13/N,14/O,15/P}
+    \node[font=\scriptsize\sffamily] at (\x+0.5,-0.45) {\letter};
+  \foreach \y in {0,...,15}
+    \node[font=\scriptsize\sffamily,anchor=east] at (-0.18,\y+0.5)
+      {\number\numexpr\y+1\relax};
+\end{tikzpicture}
+\caption{The eighteen exclusions occupy eight cells, shown in gray. Numbers
+inside those cells refer to Table~\ref{tab:facts}. The five official clue
+cells are black.}
+\label{fig:locations}
+\end{figure}
+
+All eight fact cells lie on the inner frame ring, meaning the interior cells
+adjacent to the board boundary. This may be useful for search, but it is not
+part of the theorem. No symmetry argument is used. Each row has its own
+conditioned formula and proof.
+
+\section{A hand proof of Fact 1}
+\label{sec:fact1}
+
+\begin{theorem}
+In any legal board, if piece 181 is at $(2,13)$ with rotation 1, piece 122
+cannot be at $(1,14)$ with rotation 1.
+\end{theorem}
+
+\begin{proof}
+Assume both placements. Piece 181 then has oriented edges
+$(20,7,13,9)$, and piece 122 has $(20,6,19,7)$. Therefore cell $(2,14)$
+must have top edge 13 and left edge 6. This cell is interior, so none of its
+four edges can have the frame pattern 0. After reserving only pieces 181 and
+122, there are exactly two placements satisfying these conditions:
+\[
+  131,r=3:(13,7,19,6), \qquad
+  132,r=3:(13,18,15,6).
+\]
+
+Cell $(1,15)$ is on the bottom boundary. It must have top edge 19 and bottom
+edge 0. There are exactly three choices:
+\[
+\begin{array}{c@{\quad}c}
+24,r=0:(19,1,0,4), & 32,r=0:(19,2,0,2),\\
+46,r=0:(19,3,0,3). &
+\end{array}
+\]
+
+First put piece 131 at $(2,14)$. Cell $(2,15)$ then needs top edge 19,
+bottom edge 0, and left edge 1, 2, or 3 according to the choice at $(1,15)$.
+There is no choice with left edge 1. The only choices with left edges 2 and
+3 are pieces 32 and 46 themselves. Both have equal left and right edges in
+the printed rotations. Either choice would therefore reuse the piece already
+at $(1,15)$.
+
+Now put piece 132 at $(2,14)$. Cell $(2,15)$ needs top edge 15 and bottom
+edge 0. The only such placement is piece 17 at rotation 0, with edges
+$(15,8,0,4)$. It needs left edge 4, but the three choices at $(1,15)$ expose
+right edges 1, 2, and 3.
+
+Thus the three cells $(2,14)$, $(1,15)$, and $(2,15)$ have no legal filling.
+The argument ignores constraints outside this region, so adding the rest of
+the board cannot restore a filling.
+\end{proof}
+
+This proof needs only clue 181. Appendix~\ref{app:enumerator} gives the complete
+pseudocode for the three-cell enumeration.
+
+\section{Machine certification}
+\label{sec:certification}
+
+\subsection{SAT, CNF, CDCL, and DRAT}
+
+The Boolean satisfiability problem, or SAT, asks whether Boolean variables can
+be assigned so that a formula is true. A formula in conjunctive normal form,
+or CNF, is an AND of clauses, where each clause is an OR of literals. An
+assignment satisfying every clause is a witness. If no assignment exists, the
+formula is unsatisfiable, usually written UNSAT.
+
+Unit propagation repeatedly assigns the only literal that can satisfy a clause
+after all of its other literals have become false. It either forces further
+assignments or reaches a contradiction.
+
+Conflict-driven clause learning, or CDCL, is the standard search method used by
+modern SAT solvers. When a partial assignment reaches a contradiction, a CDCL
+solver derives a clause that prevents the same conflict from recurring.
+CaDiCaL is the CDCL solver used here \cite{cadical}.
+
+A solver's report of UNSAT is not by itself the certificate used in this note.
+CaDiCaL also emitted a DRAT proof trace. DRAT stands for deletion resolution
+asymmetric tautology. The trace records clause additions and deletions and ends
+with the empty clause. Each added clause must satisfy a redundancy condition
+that DRAT-trim can check against the clauses already present. DRAT-trim checks
+the complete trace against the original CNF without rerunning the solver's
+search \cite{drattrim}. This separates proof production from proof checking:
+correctness depends on the CNF, the trace, and the checker, not on trusting
+CaDiCaL's UNSAT status.
+
+\subsection{Encoding and checked formulas}
+
+Let $C$ be the edge-color CNF for the strict-five instance. Placement
+variables state that a piece occupies a cell with a rotation. Exactly-one
+constraints require one placement per cell and one use of each piece.
+Auxiliary edge-color variables enforce agreement across every internal board
+edge. The five clues are unit clauses.
+
+For Fact~1, CaDiCaL refuted
+\[
+  C \land q_1,
+\]
+not $C$ itself. A second CNF replaced the edge-color variables with direct
+compatible-neighbor support clauses, and CaDiCaL also refuted that CNF with
+$q_1$ asserted. DRAT-trim accepted both proofs. These machine proofs are
+separate from the hand argument above.
+
+For each $i=2,\ldots,18$, let $q_i$ denote row $i$ of
+Table~\ref{tab:facts}. The checked formula was
+\[
+  C \land \neg q_1 \land q_i,
+\]
+where $C$ is the strict-five CNF. Each formula was refuted from scratch by
+CaDiCaL, and each DRAT proof was accepted by the pinned DRAT-trim binary. The
+later formulas each contained 467{,}371 variables and 1{,}516{,}358 clauses.
+Fact~1 had already been certified, so adding $\neg q_1$ strengthened the CNF
+used for the later search. This choice is logically sound, but it makes the
+dependency on Fact~1 explicit.
+
+The same checker input was also tested with an empty proof and with a proof for a
+different candidate. Both controls were rejected for all seventeen facts.
+The public verifier regenerates each formula, removes DIMACS comments without
+changing its clause stream, checks the resulting CNF digest, and then repeats
+the genuine, empty-proof, and cross-candidate checks.
+
+The logical dependency is short. The hand proof gives
+$B\models\neg q_1$. DRAT establishes that
+$C\land\neg q_1\land q_i$ is unsatisfiable, and hence that
+$C\land\neg q_1\models\neg q_i$, for $i=2,\ldots,18$. Subject to the semantic
+bridge from $B$ to $C$, it follows that $B\models\neg q_i$ for every row of
+the table. This proves Theorem~\ref{thm:main}.
+
+DRAT checks the CNF, not the Python encoder that generated it. The semantic
+bridge from the puzzle to the CNF remains trusted encoder code rather than a
+formally verified translation. Fact~1 has the hand proof and two encodings as
+cross-checks. Facts~2--18 share the edge-color encoder, so their certificates
+should not be described as seventeen independent implementations. They are
+seventeen separately checked refutations of seventeen conditioned formulas.
+
+\newpage
+\subsection{Versions, invocations, and retained archive}
+
+The proof producer was CaDiCaL 3.0.1 and the checker was DRAT-trim. CaDiCaL
+used its default solver options. Version 3.0.1 disables bounded variable
+addition by default, so these runs did not use that extension-variable
+transformation. DRAT-trim was nevertheless used as a full DRAT checker; the
+checks did not assume that every added clause followed from unit propagation
+alone.
+
+The command forms were:
+\begin{verbatim}
+cadical formula.cnf proof.drat
+cadical -w model.txt formula.cnf proof.drat
+drat-trim formula.cnf proof.drat
+drat-trim formula.cnf proof.drat -c core.cnf -w
+drat-trim formula.cnf proof.drat -w
+\end{verbatim}
+The first producer and checker forms were used for Fact~1. The second producer
+form was used for the later standalone refutations; \texttt{-w} writes the
+solver result and any witness. The checker form with \texttt{-c} also writes
+the subset of original clauses used in the checked refutation to
+\texttt{core.cnf}, while the last form was used for archive replay. The release
+manifest records both source revisions. The verifier takes a path to the pinned
+DRAT-trim executable rather than distributing a platform-specific binary.
+
+The retained certificate archive contains the tile table, encoder source,
+nineteen compressed DRAT traces, a machine-readable digest manifest, and the
+verifier. It does not retain generated CNFs or machine-specific run logs.
+Fact~1's hand proof is self-contained. Its two machine cross-checks use the
+edge-color and direct-support encodings. Facts~2--18 use the edge-color
+encoding with Fact~1 blocked. Independent replay regenerates every formula
+from the published inputs and source, confirms the recorded canonical CNF
+digest, and checks the corresponding trace. It also repeats every rejection
+control. No repository history or private artifact service is required.
+
+\section{How the facts were found}
+\label{sec:discovery}
+
+Fact~1 was selected by an estimate of its fixed-order search-tree size and
+exhausted by a depth-first search on a graphics processing unit (GPU) using
+the CUDA programming platform. The run used 524{,}288 disjoint prefixes and
+recorded 162{,}083{,}417{,}673{,}020 accounted work units. The short proof in
+Section~\ref{sec:fact1} later showed why that
+engine was a poor fit: its scan order reached the conflicting corner late.
+The exhaustive run is discovery evidence and a cross-check, not the primary
+certificate.
+
+The next search used sixteen persistent incremental CaDiCaL processes. Each
+process parsed the base CNF once and retained learned clauses while successive
+placement assumptions were added and removed. It tested all 127{,}227 remaining
+interior candidates with a five-second search limit per candidate. The nominal
+limits sum to 176.7 core hours. The measured sum of candidate wall times was
+178.6 core hours because it also includes small timeout and dispatch overruns.
+The sweep took 11.94 wall hours. It found the other seventeen facts, returned
+no satisfying assignment, and timed out on 127{,}210 candidates.
+
+All seventeen discoveries appeared by unit propagation against clauses learned
+earlier by the same worker. They are not unit consequences of the original
+CNF: fresh standalone refutations required search. The useful discovery result
+is that accumulated clause histories found facts that fresh short runs did
+not.
+
+\section{Searches that did not find Fact 19}
+\label{sec:search}
+
+Table~\ref{tab:nulls} records later attempts to find another certified unary
+placement exclusion. These are bounded null results. They do not combine into
+a completeness proof.
+
+The methods use a small amount of search terminology. Forward checking removes
+a used piece from every other cell, removes edge-incompatible choices, and
+stops when a cell or piece has no remaining placement. A randomized rollout
+chooses branches while applying this propagation; repeated rollouts give a
+rough estimate of search-tree size. Exact forward checking uses the same
+propagation but explores every branch up to a node limit. A fresh CDCL run
+discards learned clauses between candidates. A persistent CDCL run retains
+them. A linear-programming relaxation replaces Boolean placement variables by
+real values between 0 and 1 while keeping linear cell, piece, and edge-balance
+constraints. These procedures only select or refute candidates. A reported
+fact still requires the certificate process in
+Section~\ref{sec:certification}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}
+                >{\raggedright\arraybackslash}p{6.0cm}
+                >{\raggedright\arraybackslash}p{6.0cm}}
+\toprule
+method & measured scope & result and boundary \\
+\midrule
+Exact local windows & Every $1\times3$, $3\times1$, four L-tromino, and
+$2\times2$ window, with piece uniqueness inside the window. & The screen found
+no new placement exclusion. Full $2\times3$, $3\times2$, and $3\times3$
+censuses were not run. Fact~1 itself fits in a $2\times3$ bounding box. \\
+
+LP relaxation & All 130{,}180 placements retained after the eighteen facts:
+127{,}210 non-clue interior placements, five clues, and 2{,}965 border
+placements. Runtime was 31.9 GPU minutes. & No placement crossed the validated
+numerical infeasibility threshold. In separate control runs, the relaxation
+also stayed numerically feasible when conditioned on each of the eighteen
+placements already known to be impossible. At this precision it had no
+demonstrated discriminating power for unary facts. This is not an exact
+feasible witness. \\
+
+Randomized and exact forward checking & Two independent sets of 512 rollouts
+for each of 127{,}210 candidates. Exact search then took the 500 lowest
+estimates past 300{,}000 nodes; 98 retained runs passed 3{,}000{,}000 nodes. &
+No refutation or completion. Correlation between the two rankings was 0.11,
+so the estimated ordering was too noisy to support a broader claim. \\
+
+Fresh CDCL & The first 24 candidates from the randomized ranking, 300 seconds
+each, with a new solver process for each candidate. & All timed out. The sample
+was stopped after this narrow null. \\
+
+Persistent CDCL & 1{,}500 random candidates at 60 seconds each, 879 placements
+near clue cells at 300 seconds each, and 615 placements near the four inner
+corners at 120 seconds each. Total measured candidate time was 118.8 core
+hours. Each of sixteen learned-clause histories also tested all 127{,}210
+placements once by unit propagation. & All 2{,}994 solves timed out, and the
+2{,}035{,}360 propagation probes found no new refutation. The run was stopped
+halfway through the inner-corner group; later planned groups were not run. \\
+
+Border placements & All 2{,}965 placements left by the border arc-consistency
+pass received randomized estimates in 213 seconds. The lowest estimate then
+received a 180-second fresh CDCL run. & The CDCL run timed out. The remaining
+border placements received no certifying search. \\
+\bottomrule
+\end{tabular}
+\caption{Searches after the eighteen facts were known. A null means only that
+the stated method and budget produced no additional certified placement.}
+\label{tab:nulls}
+\end{table}
+
+For the next local experiment, enumerate the full $2\times3$, $3\times2$, and
+$3\times3$ windows. The next global experiment is less certain. The persistent
+learned-clause sweep found all of Facts~2--18, so another clause-learning
+campaign is justified. The persistent follow-up already included 22 checked
+lemmas describing the exact color counts on the 56 edges between the border
+and interior; it still found no new unary fact. The checked cores of Facts~12
+and 14--16 span the frame ring. They motivate either an encoding that handles
+integer count constraints directly or one specialized to the ring. The current
+LP relaxation did not supply that reasoning.
+
+\section{Limitations}
+
+The result concerns one tile table, one rotation convention, and one clue
+regime. Base satisfiability is open. Facts~2--18 have no hand proofs, share one
+encoder, and inherit the independently established exclusion of Fact~1 because
+their checked formulas contain $\neg q_1$. Independent replay requires the
+published tile table, encoder, traces, manifest, and verifier.
+
+The later searches were partial and budgeted. Most border placements and many
+planned CDCL candidates were not tested to a certifying conclusion. Additional
+negative placement facts may exist.
+
+\appendix
+\section{Three-cell enumeration for Fact 1}
+\label{app:enumerator}
+
+The following is the complete logic used to reproduce the enumeration in
+Section~\ref{sec:fact1}. The input \texttt{tile[p][d]} is the four-entry tile
+table in top, right, bottom, left order. \texttt{frame\_legal} requires pattern
+0 exactly on the outward sides of a boundary cell and nowhere else. The helper
+\texttt{placements} enforces frame legality, the listed edge requirements, and
+piece uniqueness.
+
+\begingroup
+\footnotesize
+\begin{verbatim}
+orient(p, r)[d] = tile[p][(d + r) mod 4]
+frame_legal((x, y), e):
+    return (e.top    == 0 iff y == 0)  and
+           (e.right  == 0 iff x == 15) and
+           (e.bottom == 0 iff y == 15) and
+           (e.left   == 0 iff x == 0)
+placements(cell, required_edges, used_pieces):
+    result = []
+    for p in 1..256:
+        if p in used_pieces: continue
+        for r in 0..3:
+            e = orient(p, r)
+            if not frame_legal(cell, e): continue
+            if e agrees with every entry in required_edges:
+                result.append((p, r, e))
+    return result
+used  = {181, 122}
+e181  = orient(181, 1)
+e122  = orient(122, 1)
+middle = placements((2,14),
+                    {top: e181.bottom, left: e122.right}, used)
+fillings = []
+left_options = set()
+for m in middle:
+    lower_left = placements((1,15), {top: e122.bottom},
+                            used union {m.piece})
+    left_options.update(lower_left)
+    for l in lower_left:
+        lower_right = placements((2,15),
+                     {top: m.bottom, left: l.right},
+                     used union {m.piece, l.piece})
+        for z in lower_right:
+            fillings.append((m, l, z))
+
+report middle, left_options, fillings
+\end{verbatim}
+\endgroup
+
+On the tile table used for the certificates, the middle choices are
+$(131,3)$ and $(132,3)$, the lower-left choices are $(24,0)$, $(32,0)$, and
+$(46,0)$, and the list of complete three-cell fillings is empty. The oriented
+edge tuples for these branches are printed in Section~\ref{sec:fact1}, so the
+local contradiction can also be checked without executing the pseudocode.
+
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{benoist}
+T.~Benoist and E.~Bourreau,
+\emph{Fast Global Filtering for Eternity II},
+Constraint Programming Letters, vol.~3, pp.~36--49 (2008).
+
+\bibitem{regin}
+J.-C. R\'egin,
+\emph{A Filtering Algorithm for Constraints of Difference in CSPs},
+Proceedings of AAAI, pp.~362--367 (1994).
+
+\bibitem{cadical}
+A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt,
+\emph{CaDiCaL 2.0},
+Computer Aided Verification, LNCS 14681, pp.~133--152 (2024).
+
+\bibitem{drattrim}
+N.~Wetzler, M.~J. H. Heule, and W.~A. Hunt, Jr.,
+\emph{DRAT-trim: Efficient Checking and Trimming Using Expressive Clausal
+Proofs}, Theory and Applications of Satisfiability Testing, LNCS 8561,
+pp.~422--429 (2014).
+\end{thebibliography}
+
+\end{document}
